@@ -210,7 +210,7 @@ def respond(message, history):
     return new_history, ""
 
 # ── Build Interface ───────────────────────────────────────────────────────────
-with gr.Blocks(css=CSS, theme=gr.themes.Default()) as demo:
+with gr.Blocks() as demo:
     
     # Force dark mode
     demo.load(None, None, None, js="() => { document.body.classList.add('dark'); }")
@@ -265,5 +265,7 @@ if __name__ == "__main__":
     demo.launch(
         server_name="0.0.0.0",
         server_port=7860,
-        show_error=True
+        show_error=True,
+        css=CSS,
+        theme=gr.themes.Default()
     )
