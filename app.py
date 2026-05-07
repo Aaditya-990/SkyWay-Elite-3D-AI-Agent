@@ -31,25 +31,24 @@ body, .gradio-container, .main {
     color: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
-    height: 100vh !important;
-    overflow: hidden !important;
+    min-height: 100vh !important; /* Changed from fixed height */
 }
 
 footer, .built-with-gradio, .svelte-1rjryqp { display: none !important; }
 
 /* ── Stable Viewport ── */
 #viewport {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
-    align-items: center;
+    align-items: flex-start; /* Pin to top for iframe stability */
     justify-content: center;
-    padding: 20px;
+    padding: 10px;
 }
 
 #main-panel {
     width: 100%;
     max-width: 1100px;
-    height: 90vh;
+    height: 800px; /* Fixed height for iframe predictability */
     background: var(--panel-bg);
     backdrop-filter: blur(20px);
     border: 2px solid var(--glass-border);
@@ -61,7 +60,7 @@ footer, .built-with-gradio, .svelte-1rjryqp { display: none !important; }
     flex-direction: column;
     overflow: hidden;
     position: relative;
-    /* Removed 3D transforms for cloud stability */
+    margin-top: 10px;
 }
 
 /* ── Header ── */
