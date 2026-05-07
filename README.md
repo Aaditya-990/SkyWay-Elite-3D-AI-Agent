@@ -1,3 +1,13 @@
+---
+title: SkyWay Elite 3D AI Agent
+emoji: ✈️
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # ✈️ SkyWay Elite: ULTRA 3D AI Support Agent
 
 [![Python](https://img.shields.io/badge/Python-3.13-blue.svg)](https://www.python.org/)
