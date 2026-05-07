@@ -1,4 +1,4 @@
-"""SkyWay Airlines — ROCK-SOLID 3D ELITE AI Agent (Gradio UI)."""
+"""SkyWay Airlines — ULTRA-STABLE ELITE AI Agent (Cloud Optimized)."""
 import os
 import gradio as gr
 from dotenv import load_dotenv
@@ -7,7 +7,7 @@ from agent import AirlineAgent
 load_dotenv()
 bot = AirlineAgent()
 
-# ── Styling (Final Robustness & Sharpness) ───────────────────────────────────
+# ── Styling (Cloud Optimized & Rock-Solid) ──────────────────────────────────
 CSS = r"""
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&family=JetBrains+Mono&display=swap');
 
@@ -16,8 +16,8 @@ CSS = r"""
     --secondary: #7b2ff7;
     --accent: #ff00ea;
     --bg-dark: #05050a;
-    --panel-bg: rgba(5, 5, 15, 0.9);
-    --glass-border: rgba(0, 242, 255, 0.2);
+    --panel-bg: rgba(5, 5, 15, 0.95);
+    --glass-border: rgba(0, 242, 255, 0.3);
 }
 
 /* Global Reset */
@@ -31,50 +31,43 @@ body, .gradio-container, .main {
     color: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
-    min-height: 100vh !important;
+    height: 100vh !important;
+    overflow: hidden !important;
 }
-
-/* Force dark mode background for sub-elements */
-.main, .container { background-color: transparent !important; }
 
 footer, .built-with-gradio, .svelte-1rjryqp { display: none !important; }
 
-/* ── 3D Dashboard Viewport ── */
+/* ── Stable Viewport ── */
 #viewport {
-    perspective: 2500px;
     height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 15px;
+    padding: 20px;
 }
 
 #main-panel {
     width: 100%;
-    max-width: 1000px;
-    height: 88vh;
+    max-width: 1100px;
+    height: 90vh;
     background: var(--panel-bg);
-    border: 1.5px solid var(--glass-border);
-    border-radius: 35px;
+    backdrop-filter: blur(20px);
+    border: 2px solid var(--glass-border);
+    border-radius: 24px;
     box-shadow: 
-        0 80px 150px rgba(0,0,0,1),
-        0 0 40px rgba(0, 242, 255, 0.05) inset;
+        0 0 50px rgba(0, 242, 255, 0.1),
+        0 0 100px rgba(0, 0, 0, 0.8);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transform: rotateX(4deg) rotateY(-2deg);
-    transition: transform 0.5s ease;
     position: relative;
-}
-
-#main-panel:hover {
-    transform: rotateX(1deg) rotateY(-0.5deg);
+    /* Removed 3D transforms for cloud stability */
 }
 
 /* ── Header ── */
 #header-area {
-    padding: 25px 40px;
-    background: rgba(0, 242, 255, 0.1);
+    padding: 20px 40px;
+    background: linear-gradient(90deg, rgba(0, 242, 255, 0.15), transparent);
     border-bottom: 1.5px solid var(--glass-border);
     display: flex;
     justify-content: space-between;
@@ -84,9 +77,9 @@ footer, .built-with-gradio, .svelte-1rjryqp { display: none !important; }
 #brand-text h1 {
     font-family: 'Orbitron', sans-serif;
     font-weight: 900;
-    font-size: 30px;
+    font-size: 28px;
     color: #fff !important;
-    text-shadow: 0 0 20px var(--primary);
+    text-shadow: 0 0 15px var(--primary);
     margin: 0;
     letter-spacing: 4px;
 }
@@ -95,40 +88,39 @@ footer, .built-with-gradio, .svelte-1rjryqp { display: none !important; }
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 16px;
-    background: rgba(0, 242, 255, 0.15);
+    padding: 6px 16px;
+    background: rgba(0, 242, 255, 0.1);
     border: 1px solid var(--primary);
     border-radius: 30px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
     color: var(--primary);
-    box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
 }
 
 /* ── Navigation ── */
 #nav-pills {
     display: flex;
-    gap: 12px;
-    padding: 12px 40px;
-    background: rgba(0,0,0,0.4);
+    gap: 10px;
+    padding: 10px 40px;
+    background: rgba(0,0,0,0.3);
 }
 
 .nav-btn {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(0, 242, 255, 0.2) !important;
     color: #fff !important;
     font-family: 'Orbitron', sans-serif !important;
-    font-size: 10px !important;
+    font-size: 9px !important;
     font-weight: 700 !important;
-    border-radius: 12px !important;
-    cursor: pointer !important;
+    border-radius: 8px !important;
+    padding: 8px 15px !important;
     transition: all 0.3s !important;
 }
 
 .nav-btn:hover {
     background: var(--primary) !important;
     color: #000 !important;
-    transform: translateY(-2px) !important;
+    box-shadow: 0 0 15px var(--primary) !important;
 }
 
 /* ── Chatbot ── */
@@ -139,38 +131,35 @@ footer, .built-with-gradio, .svelte-1rjryqp { display: none !important; }
 }
 
 #chatbot-window .message-wrap {
-    padding: 25px 40px !important;
+    padding: 20px 40px !important;
 }
 
 #chatbot-window .message.bot {
-    background: rgba(10, 15, 30, 0.9) !important;
+    background: rgba(10, 15, 30, 0.8) !important;
     border: 1px solid var(--glass-border) !important;
     color: #fff !important;
-    border-radius: 20px 20px 20px 0px !important;
-    box-shadow: 5px 5px 15px rgba(0,0,0,0.5) !important;
+    border-radius: 15px 15px 15px 0px !important;
 }
 
 #chatbot-window .message.user {
     background: linear-gradient(135deg, var(--secondary), var(--accent)) !important;
     color: #fff !important;
-    border-radius: 20px 20px 0px 20px !important;
-    font-weight: 600 !important;
+    border-radius: 15px 15px 0px 15px !important;
 }
 
 /* ── Input Box ── */
 #input-container {
     padding: 20px 40px 30px;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.5);
     border-top: 1.5px solid var(--glass-border);
 }
 
 #msg-box textarea {
-    background: rgba(0, 0, 0, 0.8) !important;
-    border: 2px solid var(--glass-border) !important;
+    background: rgba(0, 0, 0, 0.7) !important;
+    border: 1.5px solid var(--glass-border) !important;
     color: var(--primary) !important;
     font-family: 'JetBrains Mono', monospace !important;
-    border-radius: 20px !important;
-    padding: 15px 25px !important;
+    border-radius: 15px !important;
 }
 
 #send-btn {
@@ -178,32 +167,24 @@ footer, .built-with-gradio, .svelte-1rjryqp { display: none !important; }
     color: #000 !important;
     font-family: 'Orbitron', sans-serif !important;
     font-weight: 900 !important;
-    border-radius: 20px !important;
-    height: 55px !important;
+    border-radius: 15px !important;
+    height: 50px !important;
 }
 
-#send-btn:hover {
-    transform: scale(1.05) !important;
-    box-shadow: 0 0 30px var(--primary) !important;
-}
-
-/* Animations */
 .blink { animation: blinker 2s linear infinite; }
 @keyframes blinker { 50% { opacity: 0; } }
 
-::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
 """
 
 WELCOME_MD = """
-# 🛡️ SYSTEM ONLINE: SKYWAY ELITE
+# 🛡️ SYSTEM SECURE: SKYWAY ELITE
 ---
-Greetings. The grid is active. 
+Welcome to the grid. All systems operational.
 
-**QUICK COMMAND MODULES:**
-*   ✈️ **TRAJECTORY SEARCH:** Auto-locate flight vectors.
-*   🎫 **SYNC BOOKING:** Retrieve elite reservation records.
-*   📡 **NODE STATUS:** Real-time telemetry feed.
+**MISSION MODULES:**
+*   ✈️ **TRAJECTORY SEARCH** | 🎫 **SYNC BOOKING** | 📡 **NODE STATUS**
 
 *Awaiting command sequence...*
 """
@@ -240,9 +221,9 @@ with gr.Blocks(css=CSS, theme=gr.themes.Default()) as demo:
             # Header
             with gr.Row(elem_id="header-area"):
                 gr.HTML('<div id="brand-text"><h1>SKYWAY ELITE</h1></div>')
-                gr.HTML('<div class="status-badge"><span class="blink">●</span> ENCRYPTED LINK</div>')
+                gr.HTML('<div class="status-badge"><span class="blink">●</span> ENCRYPTED</div>')
             
-            # Navigation (Auto-Executing Buttons)
+            # Navigation
             with gr.Row(elem_id="nav-pills"):
                 btn_search = gr.Button("SEARCH TRAJECTORY", elem_classes=["nav-btn"])
                 btn_booking = gr.Button("SYNC MODULE", elem_classes=["nav-btn"])
@@ -284,6 +265,5 @@ if __name__ == "__main__":
     demo.launch(
         server_name="0.0.0.0",
         server_port=7860,
-        allowed_paths=["."], # Crucial for serving local bg.jpg
         show_error=True
     )
