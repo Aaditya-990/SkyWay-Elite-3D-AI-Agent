@@ -146,6 +146,7 @@ Guidelines:
 - Provide currency in USD ($) format.
 - Supported airports: JFK, LAX, LHR, DXB, SIN, CDG, HND, SYD, ORD, BOM, DEL.
 - Always mention the PNR after a successful booking.
+- IMPORTANT: When calling tools, rely strictly on the native API tool calling mechanism. DO NOT output XML tags like <function=...>.
 """
 
 # ── Gemini Agent ──────────────────────────────────────────────────────────────
@@ -317,7 +318,8 @@ class AirlineAgent:
                 model="llama-3.3-70b-versatile",
                 messages=messages,
                 tools=groq_tools,
-                tool_choice="auto"
+                tool_choice="auto",
+                parallel_tool_calls=False
             )
             
             response_message = response.choices[0].message
