@@ -146,7 +146,7 @@ Guidelines:
 - Provide currency in USD ($) format.
 - Supported airports: JFK, LAX, LHR, DXB, SIN, CDG, HND, SYD, ORD, BOM, DEL.
 - Always mention the PNR after a successful booking.
-- IMPORTANT: When calling tools, rely strictly on the native API tool calling mechanism. DO NOT output XML tags like <function=...>.
+- IMPORTANT: When using tools, use ONLY the internal tool-calling mechanism. DO NOT write tags like <function> or [TOOL_CALL] in your text response.
 """
 
 # ── Gemini Agent ──────────────────────────────────────────────────────────────
@@ -315,7 +315,7 @@ class AirlineAgent:
             messages.append({"role": "user", "content": user_message})
 
             response = self.client_groq.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model="llama-3.1-70b-versatile",
                 messages=messages,
                 tools=groq_tools,
                 tool_choice="auto",
@@ -341,7 +341,7 @@ class AirlineAgent:
                     })
                 
                 second_response = self.client_groq.chat.completions.create(
-                    model="llama-3.3-70b-versatile",
+                    model="llama-3.1-70b-versatile",
                     messages=messages
                 )
                 final_text = second_response.choices[0].message.content
