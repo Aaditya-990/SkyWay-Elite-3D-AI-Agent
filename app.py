@@ -256,32 +256,37 @@ def respond(message, history):
     if not message.strip():
         return history, ""
     
+    # Gradio 5/6 compatible history handling
     legacy_history = []
     if history:
-        for m in history:
-            if m["role"] == "user":
-                legacy_history.append([m["content"], None])
-            elif m["role"] == "assistant" and legacy_history:
-                legacy_history[-1][1] = m["content"]
+        for pair in history:
+            # Handles both list-of-lists and new object formats if needed
+            if isinstance(pair, (list, tuple)):
+                legacy_history.append(pair)
+            elif isinstance(pair, dict):
+                # Fallback for new message objects
+                if pair.get("role") == "user":
+                    legacy_history.append([pair["content"], None])
+                elif pair.get("role") == "assistant" and legacy_history:
+                    legacy_history[-1][1] = pair["content"]
             
     reply = bot.chat(message, legacy_history)
     
-    new_history = history + [
-        {"role": "user", "content": message},
-        {"role": "assistant", "content": reply}
-    ]
+    new_history = history + [[message, reply]]
     return new_history, ""
 
 # ── Build Elite Interface ─────────────────────────────────────────────────────
-with gr.Blocks(title="SkyWay Elite 2.0", css=CSS) as demo:
+with gr.Blocks(title="SkyWay Elite 2.0") as demo:
     
     # Custom JS to inject scanline and set dark mode
     demo.load(None, None, None, js="""() => {
         document.body.classList.add('dark');
         const mainPanel = document.getElementById('main-panel');
-        const scanline = document.createElement('div');
-        scanline.className = 'scanline';
-        mainPanel.appendChild(scanline);
+        if (mainPanel) {
+            const scanline = document.createElement('div');
+            scanline.className = 'scanline';
+            mainPanel.appendChild(scanline);
+        }
     }""")
     
     with gr.Column(elem_id="main-panel"):
@@ -297,12 +302,11 @@ with gr.Blocks(title="SkyWay Elite 2.0", css=CSS) as demo:
             btn_booking = gr.Button("SYNC_ID", elem_classes=["nav-btn"])
             btn_status = gr.Button("TRACK_VECTOR", elem_classes=["nav-btn"])
         
-        # Chatbot
+        # Chatbot (Gradio 6 compatibility: remove 'type' and use list-of-lists)
         chatbot = gr.Chatbot(
-            value=[{"role": "assistant", "content": WELCOME_MD}],
+            value=[[None, WELCOME_MD]],
             elem_id="chatbot-window",
-            show_label=False,
-            type="messages"
+            show_label=False
         )
         
         # Input Area
@@ -334,5 +338,6 @@ if __name__ == "__main__":
     demo.launch(
         server_name="0.0.0.0",
         server_port=7860,
-        show_error=True
+        show_error=True,
+        css=CSS
     )
