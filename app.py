@@ -256,23 +256,21 @@ def respond(message, history):
     if not message.strip():
         return history, ""
     
-    # Gradio 5/6 compatible history handling
+    # Strictly use role/content dictionaries for Gradio 6.0
     legacy_history = []
     if history:
-        for pair in history:
-            # Handles both list-of-lists and new object formats if needed
-            if isinstance(pair, (list, tuple)):
-                legacy_history.append(pair)
-            elif isinstance(pair, dict):
-                # Fallback for new message objects
-                if pair.get("role") == "user":
-                    legacy_history.append([pair["content"], None])
-                elif pair.get("role") == "assistant" and legacy_history:
-                    legacy_history[-1][1] = pair["content"]
+        for m in history:
+            if m.get("role") == "user":
+                legacy_history.append([m["content"], None])
+            elif m.get("role") == "assistant" and legacy_history:
+                legacy_history[-1][1] = m["content"]
             
     reply = bot.chat(message, legacy_history)
     
-    new_history = history + [[message, reply]]
+    new_history = history + [
+        {"role": "user", "content": message},
+        {"role": "assistant", "content": reply}
+    ]
     return new_history, ""
 
 # ── Build Elite Interface ─────────────────────────────────────────────────────
@@ -302,9 +300,9 @@ with gr.Blocks(title="SkyWay Elite 2.0") as demo:
             btn_booking = gr.Button("SYNC_ID", elem_classes=["nav-btn"])
             btn_status = gr.Button("TRACK_VECTOR", elem_classes=["nav-btn"])
         
-        # Chatbot (Gradio 6 compatibility: remove 'type' and use list-of-lists)
+        # Chatbot (Strict message format for Gradio 6.0)
         chatbot = gr.Chatbot(
-            value=[[None, WELCOME_MD]],
+            value=[{"role": "assistant", "content": WELCOME_MD}],
             elem_id="chatbot-window",
             show_label=False
         )
